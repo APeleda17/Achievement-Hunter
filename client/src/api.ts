@@ -6,7 +6,6 @@ import type {
 // Visos užklausos eina į tą patį adresą (Vite proxy → :3000), todėl sesijos slapukas
 // siunčiamas automatiškai. Steam API raktas naršyklėje niekada nenaudojamas.
 
-/** Serverio klaida su vidiniu kodu (UNAUTHORIZED, STEAM_UNAVAILABLE, …). */
 export class ApiError extends Error {
   constructor(
     public readonly status: number,
@@ -16,7 +15,6 @@ export class ApiError extends Error {
     super(code);
   }
 
-  /** Ar serveris turi anksčiau išsaugotų duomenų (FR-12 / FR-13). */
   get hasCachedData(): boolean {
     return this.details.hasCachedData === true;
   }

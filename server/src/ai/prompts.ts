@@ -1,4 +1,3 @@
-// DIK-02: Steam tekstas yra duomenys, o ne sisteminės instrukcijos.
 export const EXPLAIN_PROMPT_VERSION = 'explain-en-v1';
 export const EXPLAIN_SYSTEM_PROMPT = `You rewrite video-game achievement conditions for Achievement Hunter.
 Output one short, clear ENGLISH sentence explaining the ORIGINAL condition.

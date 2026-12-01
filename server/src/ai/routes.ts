@@ -17,7 +17,6 @@ const explainBody = z.object({
 
 export function createAiRouter(service: ExplainService, jobs: JobQueue<AiResultDto>, guides: GuideService, help: HelpService, availability: AvailabilityService) {
   const router = Router();
-  // NI-9 / API-09: prieinamumo ir sunkumo įvertinimas (200 – išsaugotas, 202 – sukurta užduotis)
   router.post('/ai/availability', async (req, res, next) => {
     try {
       const parsed = explainBody.safeParse(req.body);

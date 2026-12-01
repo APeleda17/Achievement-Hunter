@@ -20,10 +20,6 @@ export function buildSteamLoginUrl(returnTo: string, realm: string): string {
   return `${STEAM_OPENID}?${params.toString()}`;
 }
 
-/**
- * Patikrina Steam grąžintus parametrus ir paklausia pačio Steam, ar atsakymas tikras
- * (check_authentication). Grąžina 17 skaitmenų SteamID eilutę arba null.
- */
 export async function verifySteamLogin(
   query: Record<string, unknown>,
   expectedReturnTo: string,

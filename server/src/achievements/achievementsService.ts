@@ -5,19 +5,15 @@ import { AppError } from '../errors.js';
 import type { RarityService } from './rarityService.js';
 import { DEFAULT_QUERY, DIFFICULTY_ORDER, hasFilters, type AchievementQuery } from './achievementQuery.js';
 
-// PAS – pasiekimų ir progreso komponentas (NI-7).
 
 export interface AchievementDto {
   apiName: string;
   name: string;
   description: string | null;
   iconUrl: string | null;
-  /** true – „Atrakintas“, false – „Neatrakintas“ (API-04) */
   unlocked: boolean;
-  /** ISO 8601 UTC arba null */
   unlockedAt: string | null;
   rarityPercent: number | null;
-  /** PRIEINAMAS | NEPRIEINAMAS | NEZINOMA; null – dar neįvertinta (NI-9) */
   availability: string | null;
   availabilityReason: string | null;
   difficulty: 'EASY' | 'MEDIUM' | 'HARD' | 'VERY_HARD' | null;
@@ -28,11 +24,8 @@ export interface AchievementDto {
 export interface GameAchievementsDto {
   appId: number;
   name: string;
-  /** false – „Šis žaidimas neturi pasiekimų“ (FR-09) */
   hasAchievements: boolean;
-  /** null, kai pasiekimų nėra – 0 % nerodomas (FR-09) */
   progress: { unlocked: number; total: number; percent: number } | null;
-  /** Paskutinio sėkmingo šio žaidimo atnaujinimo laikas, ISO 8601 UTC (FR-11) */
   lastSyncedAt: string | null;
   achievements: AchievementDto[];
   filtered: boolean;
@@ -59,10 +52,6 @@ function sortAchievements(list: AchievementDto[], query: AchievementQuery): Achi
 }
 
 export function createAchievementsService(prisma: PrismaClient, sync: SyncService, rarity?: RarityService) {
-  /**
-   * PAS-03, FR-14: žaidimas turi priklausyti prisijungusiam naudotojui.
-   * Svetimo ar neegzistuojančio žaidimo atveju – 404 (neatskleidžiame, ar jis kažkam priklauso).
-   */
   async function findOwnedGame(userId: number, appId: number) {
     const userGame = await prisma.userGame.findUnique({
       where: { userId_appId: { userId, appId } },
@@ -72,7 +61,6 @@ export function createAchievementsService(prisma: PrismaClient, sync: SyncServic
     return userGame;
   }
 
-  /** Steam klaidą papildome teisingu požymiu: ar šio žaidimo pasiekimai jau buvo išsaugoti. */
   async function syncGameOrFail(userId: number, appId: number, hasCachedData: boolean) {
     try {
       await sync.syncGame(userId, appId);
@@ -86,9 +74,7 @@ export function createAchievementsService(prisma: PrismaClient, sync: SyncServic
 
     async function buildDto(userId: number, appId: number, query: AchievementQuery): Promise<GameAchievementsDto> {
     const userGame = await findOwnedGame(userId, appId);
-    // PAS-05: retumas atnaujinamas, jei jo nėra arba jis senesnis nei 24 h; Steam klaida sąrašo nesugadina
     if (rarity && (userGame.totalCount ?? 0) > 0) await rarity.ensureFresh(appId);
-    // PAS-04: filtrai taikomi DB užklausoje
     const rows = await prisma.userAchievement.findMany({
       where: {
         userId,
@@ -131,7 +117,6 @@ export function createAchievementsService(prisma: PrismaClient, sync: SyncServic
   }
 
   return {
-    /** FR-07: pasiekimų sąrašas. Pirmą kartą atidarius žaidimą – parsiunčiama iš Steam. */
     async getAchievements(userId: number, appId: number, query: AchievementQuery = DEFAULT_QUERY): Promise<GameAchievementsDto> {
       const userGame = await findOwnedGame(userId, appId);
       if (!userGame.lastSyncedAt) {
@@ -140,7 +125,6 @@ export function createAchievementsService(prisma: PrismaClient, sync: SyncServic
 return buildDto(userId, appId, query);
     },
 
-    /** FR-10: „Atnaujinti“ žaidimo ekrane. */
     async refreshAchievements(userId: number, appId: number): Promise<GameAchievementsDto> {
       const userGame = await findOwnedGame(userId, appId);
       await syncGameOrFail(userId, appId, userGame.lastSyncedAt !== null);

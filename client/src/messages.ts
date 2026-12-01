@@ -4,7 +4,6 @@
 export const t = {
   appName: 'Achievement Hunter',
 
-  // Prisijungimas (NI-1)
   loginTitle: 'Visi jūsų „Steam“ pasiekimai vienoje vietoje',
   loginButton: 'Prisijungti per Steam',
   loginHint: 'Prisijungimas vyksta „Steam“ puslapyje – „Achievement Hunter“ jūsų slaptažodžio nemato ir nesaugo.',
@@ -14,7 +13,6 @@ export const t = {
     '„Achievement Hunter“ nėra oficialus „Valve“ produktas.',
   logout: 'Atsijungti',
 
-  // Privatus profilis (FR-04)
   privateTitle: 'Žaidimų duomenų nepavyko gauti. Patikrinkite „Steam“ privatumo nustatymus.',
   privateSteps: [
     'Atidarykite „Steam“ profilį → „Redaguoti profilį“ → „Privatumo nustatymai“.',
@@ -24,7 +22,6 @@ export const t = {
   ],
   privateLink: 'Atidaryti „Steam“ privatumo nustatymus',
 
-  // Biblioteka (NI-6)
   libraryTitle: 'Žaidimų biblioteka',
   searchLabel: 'Ieškoti žaidimo',
   searchPlaceholder: 'Įveskite pavadinimo dalį…',
@@ -34,7 +31,6 @@ export const t = {
   noAchievements: 'Šis žaidimas neturi pasiekimų.',
   gamesCount: (n: number) => `Žaidimų: ${n}`,
 
-  // Pasiekimai (NI-7)
   backToLibrary: '← Į biblioteką',
   achievementsTitle: 'Pasiekimai',
   unlocked: 'Atrakintas',
@@ -42,7 +38,6 @@ export const t = {
   unlockedOn: (date: string) => `Atrakinta ${date}`,
   gameNotFound: 'Šis žaidimas jūsų bibliotekoje nerastas.',
 
-  // NI-2: Achievement Redo
   explain: 'Paaiškinti',
   explainAction: (name: string) => `Paaiškinti pasiekimą „${name}“`,
   explanationTitle: 'Paprastesnis paaiškinimas',
@@ -60,7 +55,6 @@ export const t = {
   aiJobExpired: 'Paaiškinimo užklausa nebegalioja. Paspauskite „Paaiškinti“ dar kartą.',
   aiGeneratedAt: (date: string) => `Parengta ${date}`,
 
-  // NI-3: AI Guide
   guide: 'AI Guide',
   guideAction: (name: string) => `Parengti pasiekimo „${name}“ vadovą`,
   guideRegion: (name: string) => `Pasiekimo „${name}“ vadovas`,
@@ -75,7 +69,6 @@ export const t = {
   guideSources: 'Naudoti šaltiniai',
   sourceFetchedAt: (date: string) => `Informacija gauta ${date}`,
 
-  // NI-5: I'm Stuck!
   stuck: 'I’m Stuck!',
   stuckAction: (name: string) => `Gauti pagalbą pasiekimui „${name}“`,
   stuckProblem: 'Aprašykite, kur užstrigote (1–500 simbolių)',
@@ -94,7 +87,6 @@ export const t = {
   stuckHistoryError: 'Ankstesnių užklausų nepavyko gauti.',
   stuckAnswerFor: 'Atsakymas į užklausą:',
 
-    // NI-9: prieinamumas ir sunkumas
   assess: 'Įvertinti',
   assessAction: (name: string) => `Įvertinti pasiekimo „${name}“ prieinamumą ir sunkumą`,
   assessRegion: (name: string) => `Pasiekimo „${name}“ prieinamumas ir sunkumas`,
@@ -116,7 +108,6 @@ export const t = {
   } as Record<string, string>,
   rarity: (percent: string) => `Gavo ${percent} žaidėjų`,
 
-  // NI-10, NI-11: filtrai ir rūšiavimas
   filtersTitle: 'Filtrai ir rūšiavimas',
   filterStatus: 'Būsena',
   filterAvailability: 'Prieinamumas',
@@ -135,7 +126,6 @@ export const t = {
   filtersInvalid: 'Pasirinkti filtrai netinkami. Išvalykite juos ir bandykite dar kartą.',
   filtersHint: 'Pasiekimai įvertinami automatiškai po vieną – tai gali užtrukti. Filtrai pagal prieinamumą, sunkumą ir tipą rodo tik jau įvertintus pasiekimus.',
 
-  // NI-12: „Achievement Hunting“ planas
   plans: 'Planai',
   planFormTitle: 'Achievement Hunting planas',
   planFormHint: 'DI sudarys planą tik iš neatrakintų šio žaidimo pasiekimų, kurie nepažymėti kaip neprieinami.',
@@ -152,7 +142,6 @@ export const t = {
   planTimeout: 'Plano sudarymas užtruko per ilgai. Bandykite dar kartą.',
   planExpired: 'Plano užklausa nebegalioja. Sudarykite planą dar kartą.',
 
-  // NI-13: planų peržiūra
   plansTitle: 'Mano planai',
   plansEmpty: 'Planų dar nėra. Atidarykite žaidimą ir sudarykite „Achievement Hunting“ planą.',
   planTitle: (game: string) => `Planas: ${game}`,
@@ -169,7 +158,6 @@ export const t = {
   backToPlans: '← Į planų sąrašą',
   openGame: 'Atidaryti žaidimą',
 
-  // Atnaujinimas (NI-8)
   refresh: 'Atnaujinti',
   refreshing: 'Atnaujinami „Steam“ duomenys…',
   refreshDone: 'Duomenys sėkmingai atnaujinti.',

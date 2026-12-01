@@ -16,12 +16,9 @@ function parseAppId(params: unknown): number {
   return parsed.data.appId;
 }
 
-// Endpointai montuojami po /api, todėl requireAuth jau patikrintas (API-02).
-// userId imamas tik iš sesijos – URL'e jo nėra ir negali būti (FR-14).
 export function createAchievementsRouter(achievements: AchievementsService) {
   const router = Router();
 
-   // FR-07, FR-08, FR-09; NI-10, NI-11: ?status=&availability=&difficulty=&type=&sort=&order= (API-10)
   router.get('/games/:appId/achievements', async (req, res, next) => {
     try {
       const appId = parseAppId(req.params);
@@ -33,7 +30,6 @@ export function createAchievementsRouter(achievements: AchievementsService) {
     }
   });
 
-  // FR-10: vieno žaidimo atnaujinimas
   router.post('/games/:appId/sync', async (req, res, next) => {
     try {
       res.json(await achievements.refreshAchievements(currentUserId(req), parseAppId(req.params)));

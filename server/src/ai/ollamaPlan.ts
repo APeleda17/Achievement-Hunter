@@ -2,7 +2,6 @@ import { z } from 'zod';
 import { AppError } from '../errors.js';
 import type { PlanAiClient, PlanCandidate, PlanDraftItem } from './types.js';
 
-// NI-12, PLN-03: DI sudaro „Achievement Hunting“ planą tik iš atrinktų kandidatų.
 export const PLAN_PROMPT_VERSION = 'plan-en-v1';
 export const PLAN_SYSTEM_PROMPT = `You build ONE achievement hunting session plan for Achievement Hunter.
 Choose achievements ONLY from the supplied candidates and refer to them by candidateId. Never invent achievements.
@@ -30,10 +29,7 @@ const draftSchema = z.object({
   }).strict()).min(1).max(MAX_ITEMS),
 }).strict();
 
-/**
- * PLN-03: punktai tik iš kandidatų; pasikartojantys praleidžiami;
- * punktai, kurie nebetelpa į turimą laiką, pašalinami. Tuščias planas – netinkamas atsakymas.
- */
+
 export function validatePlan(value: unknown, candidates: PlanCandidate[], availableMinutes: number): PlanDraftItem[] {
   const parsed = draftSchema.safeParse(value);
   if (!parsed.success) throw new AppError(502, 'AI_INVALID_RESPONSE');

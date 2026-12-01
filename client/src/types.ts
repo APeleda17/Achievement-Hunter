@@ -13,7 +13,6 @@ export interface LibraryGame {
   name: string;
   iconUrl: string | null;
   playtimeMinutes: number;
-  /** null – dar nesinchronizuota; false – žaidimas neturi pasiekimų */
   hasAchievements: boolean | null;
   unlockedCount: number | null;
   totalCount: number | null;
@@ -33,9 +32,7 @@ export interface Achievement {
   iconUrl: string | null;
     unlocked: boolean;
   unlockedAt: string | null;
-  /** 3 sprintas: visų žaidėjų atrakinimo procentas (NI-11) */
   rarityPercent: number | null;
-  /** null – dar neįvertinta (NI-9) */
   availability: Availability | null;
   availabilityReason: string | null;
   difficulty: Difficulty | null;

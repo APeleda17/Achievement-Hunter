@@ -6,9 +6,6 @@ import { SOURCE_TTL_MS, type GuideEvidence, type SourceQuery, type SourcesCollec
 import { validateAssessment } from './ollamaAssess.js';
 import type { AiAvailability, AiResultDto, AssessmentAiClient, AvailabilityDto } from './types.js';
 
-// PRI-01..03, DIS-06: pasiekimo prieinamumo ir sunkumo įvertinimas (NI-9, U11).
-// Įvertinimas bendras visiems naudotojams ir saugomas Achievement lentelėje.
-
 const TO_DB: Record<AiAvailability, Availability> = { AVAILABLE: 'PRIEINAMAS', UNAVAILABLE: 'NEPRIEINAMAS', UNKNOWN: 'NEZINOMA' };
 
 type StoredAchievement = Awaited<ReturnType<AiRepo['findOwnedAchievement']>>;
@@ -35,10 +32,8 @@ export function createAvailabilityService(
 ) {
   return {
     async availability(userId: number, appId: number, apiName: string) {
-      // Tik žaidimą turintis naudotojas (FR-14)
       const achievement = await achievements.findOwnedAchievement(userId, appId, apiName);
 
-      // PRI-01: išsaugotas ir ne senesnis nei 30 d. įvertinimas grąžinamas iš karto, DI nekviečiamas
       if (achievement.availability && achievement.assessedAt && achievement.assessedAt.getTime() > Date.now() - SOURCE_TTL_MS) {
         return { kind: 'result' as const, result: dto(achievement) };
       }
@@ -48,13 +43,11 @@ export function createAvailabilityService(
         description: achievement.description?.trim() ?? '', achievementNames: await achievements.achievementNames(appId),
       };
 
-      // PRI-02: įvertinimo nėra – sukuriama PRIEINAMUMAS užduotis
       const job = jobs.submit(userId, `PRIEINAMUMAS:${achievement.id}`, async (signal) => {
         let sources: GuideEvidence[] = [];
         try {
           sources = await collector.collect(query, signal);
         } catch (error) {
-          // Šaltiniai nepasiekiami – vertinama tik pagal sąlygą; „Neprieinamas“ be šaltinio tada neįmanomas
           signal.throwIfAborted();
           if (!(error instanceof AppError && error.code === 'SOURCES_UNAVAILABLE')) throw error;
         }

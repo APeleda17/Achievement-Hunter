@@ -9,7 +9,6 @@ import {
   type AssessmentAiClient,
 } from './types.js';
 
-// NI-9, DIS-06: DI įvertina, ar pasiekimą dar galima gauti, jo sunkumą ir tipą.
 export const ASSESS_PROMPT_VERSION = 'assess-en-v1';
 export const ASSESS_SYSTEM_PROMPT = `You assess ONE video-game achievement for Achievement Hunter.
 Use only the supplied achievement condition and source excerpts. Do not use memory about the game.
@@ -38,10 +37,7 @@ export const assessmentSchema = z.object({
   sourceIds: z.array(z.number().int().positive()).max(3),
 }).strict();
 
-/**
- * Tikrina modelio atsakymą (DIK-03). Citatos – tik iš pateiktų šaltinių.
- * „Neprieinamas“ be šaltinio nepriimamas – tada laikoma „Nežinoma“ (PRI-03: nepagrįstai neišmetame iš planų).
- */
+
 export function validateAssessment(value: unknown, sources: GuideEvidence[]): Assessment {
   const parsed = assessmentSchema.safeParse(value);
   if (!parsed.success) throw new AppError(502, 'AI_INVALID_RESPONSE');

@@ -19,7 +19,6 @@ export function App() {
   );
 }
 
-// UI-02: neprisijungęs mato prisijungimo ekraną, prisijungęs – biblioteką.
 function AppRoutes() {
   const { me } = useAuth();
 

@@ -17,7 +17,6 @@ export function validateGuide(value: unknown, sources: GuideEvidence[], context?
   if (context) {
     const last = normalized(parsed.data.at(-1)!.instruction);
     const target = normalized(context.name);
-    // Do not save a multi-achievement checklist as one achievement's guide.
     if (/\b(?:achievement|trophy)\b/.test(last) && !last.includes(target)
       && context.achievementNames?.some((name) => {
         const other = normalized(name);
